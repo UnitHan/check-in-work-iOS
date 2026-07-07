@@ -1,0 +1,107 @@
+name: attendance_app
+description: "출근하자 - QA Bulls 출퇴근 인증 앱"
+publish_to: 'none'
+
+version: 1.0.0+4
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # 크로스 플랫폼 지도 (Google Maps - 모든 플랫폼 지원)
+  google_maps_flutter: ^2.5.0
+  
+  # 네이버 지도 (Android 우선, iOS 조건부)
+  flutter_naver_map: 1.4.1+1
+
+  # 위치 정보 (크로스 플랫폼)
+  geolocator: ^13.0.1
+
+  # 권한 관리 (크로스 플랫폼)
+  permission_handler: ^11.3.1
+
+  # 로컬 알림 (크로스 플랫폼)
+  flutter_local_notifications: ^17.2.2
+
+  # 웹뷰 (크로스 플랫폼)
+  webview_flutter: ^4.4.4
+
+  # 로컬 저장소 (크로스 플랫폼)
+  shared_preferences: ^2.2.2
+
+  # 상태 관리
+  provider: ^6.1.1
+
+  # 토스트 메시지 (크로스 플랫폼)
+  fluttertoast: ^8.2.4
+
+  # HTTP 통신
+  http: ^1.1.2
+
+  # 타임존 처리
+  timezone: ^0.9.4
+
+  # 백그라운드 서비스 (크로스 플랫폼)
+  flutter_background_service: ^5.0.10
+
+  # 디바이스 정보 (크로스 플랫폼)
+  device_info_plus: ^10.1.0
+
+  # 암호화 (SHA-256)
+  crypto: ^3.0.3
+
+  # 파일 경로 (크로스 플랫폼)
+  path_provider: ^2.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.3.6
+
+flutter:
+  uses-material-design: true
+
+  # 앱 아이콘과 스플래시 이미지용 assets
+  assets:
+    - assets/images/
+    - assets/icons/
+
+# 앱 아이콘 설정
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/app_icon.png"  # iOS 호환성을 위해 PNG 사용
+  remove_alpha_ios: true  # App Store 호환성을 위해 알파 채널 제거
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/icons/app_icon.png"  # iOS 호환성을 위해 PNG 사용
+    background_color: "#F5EFE7"
+    theme_color: "#1E3A8A"
+  windows:
+    generate: true
+    image_path: "assets/icons/app_icon.png"  # iOS 호환성을 위해 PNG 사용
+    icon_size: 48
+
+# 네이티브 스플래시 스크린 설정 (WebP 미지원으로 PNG 유지)
+flutter_native_splash:
+  color: "#F5EFE7"
+  image: assets/images/splash_image.png  # 🚨 스플래시는 PNG 유지 (WebP 미지원)
+  branding: assets/icons/app_icon.png     # 🚨 브랜딩도 PNG 사용 (WebP 미지원)
+  color_dark: "#1E3A8A"
+  image_dark: assets/images/splash_image.png  # 🚨 스플래시는 PNG 유지
+  branding_dark: assets/icons/app_icon.png    # 🚨 브랜딩도 PNG 사용
+
+  android_12:
+    image: assets/images/splash_image.png      # 🚨 스플래시는 PNG 유지
+    icon_background_color: "#F5EFE7"
+    image_dark: assets/images/splash_image.png  # 🚨 스플래시는 PNG 유지
+    icon_background_color_dark: "#1E3A8A"
+
+  web: false

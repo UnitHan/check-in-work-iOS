@@ -1,0 +1,129 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    
+    <!-- 기본 권한 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    
+    <!-- 위치 관련 권한 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 
+        Android 10(API 29) 이상에서 백그라운드 위치 권한은 단계별 요청 필요:
+        1. FINE_LOCATION 먼저 요청
+        2. 사용자 승인 후 BACKGROUND_LOCATION 요청
+        3. 설정 앱에서 수동 승인 필요할 수 있음
+    -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    
+    <!-- 백그라운드 작업 권한 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    
+    <!-- Android 14 특화 권한 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    
+    <!-- 알림 권한 (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="출근하자"
+        android:name="${applicationName}"
+        android:icon="@mipmap/launcher_icon"
+        android:enableOnBackInvokedCallback="true"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:requestLegacyExternalStorage="false"
+        android:allowBackup="false"
+        android:extractNativeLibs="false">
+        
+        <!-- Android 15 16KB 페이지 크기 대응 -->
+        <meta-data 
+            android:name="android.app.supports_16kb_page_size"
+            android:value="true" />
+        
+        <!-- Android 14 메모리 관리 최적화 -->
+        <meta-data android:name="android.app.default_searchable"
+                   android:value="false" />
+        <meta-data android:name="android.app.searchable"
+                   android:value="false" />
+                   
+        <!-- FrameEvents 에러 해결을 위한 추가 설정 -->
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing"
+                   android:value="false" />
+        <meta-data android:name="android.max_aspect"
+                   android:value="2.4" />
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait"
+            android:layerType="hardware"
+            android:resizeableActivity="false"
+            android:supportsPictureInPicture="false"
+            android:largeHeap="false"
+            android:allowBackup="false">
+            
+            <!-- 그래픽 메모리 최적화 설정 -->
+            <meta-data android:name="android.app.shortcuts.enabled"
+                       android:value="false" />
+            <meta-data android:name="android.support.PARENT_ACTIVITY"
+                       android:value="false" />
+            <meta-data android:name="android.max_aspect_ratio"
+                       android:value="2.4" />
+                       
+            <!-- FrameEvents 에러 방지를 위한 메타데이터 -->
+            <meta-data android:name="android.app.lib_name"
+                       android:value="flutter" />
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme"
+                       android:resource="@style/NormalTheme" />
+            <meta-data android:name="io.flutter.embedding.android.SplashScreenDrawable"
+                       android:resource="@drawable/launch_background" />
+            
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        
+        <!-- 
+            백그라운드 위치 서비스
+            tools:replace는 flutter_background_service 라이브러리의 exported 충돌 해결용
+        -->
+        <service
+            android:name="id.flutter.flutter_background_service.BackgroundService"
+            android:foregroundServiceType="location"
+            android:exported="false"
+            tools:replace="android:exported" />
+        
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+            
+        <!-- 네이버 지도 API 키 (보안상 strings.xml에서 참조) -->
+        <meta-data
+            android:name="com.naver.maps.map.CLIENT_ID"
+            android:value="@string/naver_client_id" />
+    </application>
+    
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

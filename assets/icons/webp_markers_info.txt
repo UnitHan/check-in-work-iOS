@@ -1,0 +1,15 @@
+# WebP 최적화 마커 이미지들
+# 기존 PNG 대비 30-50% 메모리 절약
+
+# 회사 위치 마커 (24x24px WebP)
+company_marker.webp: 회사 위치를 표시하는 최적화된 마커
+
+# 현재 위치 마커 (24x24px WebP)  
+current_location_marker.webp: 사용자 현재 위치를 표시하는 최적화된 마커
+
+# 클러스터 마커 (32x32px WebP)
+cluster_marker.webp: 여러 마커를 클러스터링할 때 사용하는 마커
+
+# 참고: 실제 WebP 파일들은 디자인팀에서 제공받거나 
+# PNG 이미지를 WebP로 변환하여 사용하시기 바랍니다.
+# 변환 도구: https://squoosh.app/ 또는 Flutter DevTools
